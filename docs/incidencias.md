@@ -14,6 +14,8 @@ Las ha registrado el equipo de atención al cliente. Cada una dice lo que se ve 
 
 También se reproduce con la petición «Confirmar el pedido 4» de `Pedidos.http`.
 
+**Resuelta.** La confirmación buscaba el código tal como lo escribió el cliente, y los códigos se guardan en mayúsculas: `verano10` no encontraba nada y la búsqueda lanzaba una excepción. RN-13 dice que da igual cómo se escriba. La prueba `ConfirmarAsync_CodigoEnMinusculas_AplicaSuDescuento` lo fija.
+
 ## INC-2 · Un pedido de 50 € justos paga gastos de envío
 
 **Qué pasa.** Las condiciones de venta dicen que el envío es gratis a partir de 50 €. El pedido 8 suma 50 € en productos y, al confirmarlo, el total incluye gastos de envío.

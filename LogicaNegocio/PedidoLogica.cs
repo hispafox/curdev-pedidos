@@ -67,7 +67,9 @@ public class PedidoLogica : IPedidoLogica
         decimal porcentaje = 0;
         if (!string.IsNullOrEmpty(pedido.CodigoDescuento))
         {
-            var descuento = await _contexto.Descuentos.SingleAsync(d => d.Codigo == pedido.CodigoDescuento);
+            // Los códigos se guardan en mayúsculas y el cliente puede escribirlos como quiera (RN-13)
+            var codigo = pedido.CodigoDescuento.ToUpperInvariant();
+            var descuento = await _contexto.Descuentos.SingleAsync(d => d.Codigo == codigo);
             porcentaje = descuento.Porcentaje;
         }
 

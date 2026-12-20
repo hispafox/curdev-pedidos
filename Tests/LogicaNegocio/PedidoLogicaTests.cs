@@ -239,4 +239,16 @@ public class PedidoLogicaTests
 
         Assert.Null(resultado);
     }
+
+    [Fact]
+    public async Task ConfirmarAsync_CodigoEnMinusculas_AplicaSuDescuento()
+    {
+        await using var contexto = CrearContexto();
+        contexto.Descuentos.Add(new Descuento { Codigo = "VERANO10", Porcentaje = 10 });
+        var pedido = await CrearPedidoAsync(contexto, EstadoPedido.Pendiente, codigoDescuento: "verano10");
+
+        var resultado = await CrearLogica(contexto).ConfirmarAsync(pedido.Id);
+
+        Assert.Equal(108.90m, resultado!.Total); // INC-1, RN-13: 100 - 10 %, con el 21 %
+    }
 }
