@@ -1,0 +1,19 @@
+# Lo que el agente, Tab y las menciones con @ no leen.
+# No es una barrera de seguridad: el terminal y las herramientas MCP del agente pueden llegar a estos ficheros.
+
+# Datos locales y registros
+*.db
+*.db-shm
+*.db-wal
+logs/
+
+# Secretos de desarrollo
+appsettings.*.local.json
+.env
+.env.*
+
+# Lo que se genera al compilar
+bin/
+obj/
+node_modules/
+frontend/dist/
