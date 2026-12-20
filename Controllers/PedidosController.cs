@@ -75,6 +75,15 @@ public class PedidosController : ControllerBase
         return Ok(resultado);
     }
 
+    [HttpPost("{id}/cancelar")]
+    public async Task<ActionResult<PedidoDto>> Cancelar(int id, CancelarPedidoDto dto)
+    {
+        var resultado = await _servicio.CancelarAsync(id, dto);
+        if (resultado is null)
+            return NotFound();
+        return Ok(resultado);
+    }
+
     [HttpGet("{id}/facturas")]
     public async Task<ActionResult<IEnumerable<FacturaDto>>> ObtenerFacturas(int id)
     {

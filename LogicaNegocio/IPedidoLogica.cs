@@ -11,4 +11,5 @@ public interface IPedidoLogica
     Task<Pedido?> EnviarAsync(int id);
     Task<Pedido?> EntregarAsync(int id);
     Task<Pedido?> DevolverAsync(int id, string motivo);
+    Task<Pedido?> CancelarAsync(int id, string motivo);
 }

@@ -133,6 +133,27 @@ public class PedidoLogica : IPedidoLogica
         return pedido;
     }
 
+    public async Task<Pedido?> CancelarAsync(int id, string motivo)
+    {
+        var pedido = await ObtenerPorIdAsync(id);
+        if (pedido is null)
+            return null;
+
+        if (pedido.Estado is not (EstadoPedido.Pendiente or EstadoPedido.Confirmado))
+            throw new ReglaNegocioException("Solo se pueden cancelar pedidos pendientes o confirmados.");
+
+        // Un pedido confirmado ya tiene factura: se anula con su rectificativa
+        if (pedido.Estado == EstadoPedido.Confirmado)
+            await _facturacion.EmitirRectificativaAsync(pedido);
+
+        pedido.Estado = EstadoPedido.Cancelado;
+        pedido.FechaCancelacion = Ahora();
+        pedido.MotivoCancelacion = motivo;
+
+        await _contexto.SaveChangesAsync();
+        return pedido;
+    }
+
     private IQueryable<Pedido> PedidosConDetalle()
         => _contexto.Pedidos
             .Include(p => p.Cliente)

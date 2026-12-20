@@ -65,6 +65,12 @@ public class PedidoService : IPedidoService
         return resultado is null ? null : MapearADto(resultado);
     }
 
+    public async Task<PedidoDto?> CancelarAsync(int id, CancelarPedidoDto dto)
+    {
+        var resultado = await _logica.CancelarAsync(id, dto.Motivo);
+        return resultado is null ? null : MapearADto(resultado);
+    }
+
     public async Task<IEnumerable<FacturaDto>?> ObtenerFacturasAsync(int id)
     {
         if (await _logica.ObtenerPorIdAsync(id) is null)
@@ -95,6 +101,8 @@ public class PedidoService : IPedidoService
         FechaEntrega      = entidad.FechaEntrega,
         FechaDevolucion   = entidad.FechaDevolucion,
         MotivoDevolucion  = entidad.MotivoDevolucion,
+        FechaCancelacion  = entidad.FechaCancelacion,
+        MotivoCancelacion = entidad.MotivoCancelacion,
         Lineas            = entidad.Lineas.Select(l => new LineaPedidoDto
         {
             ProductoId     = l.ProductoId,

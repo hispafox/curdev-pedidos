@@ -17,6 +17,8 @@ public class Pedido
     public DateTime? FechaEntrega { get; set; }
     public DateTime? FechaDevolucion { get; set; }
     public string? MotivoDevolucion { get; set; }
+    public DateTime? FechaCancelacion { get; set; }
+    public string? MotivoCancelacion { get; set; }
 
     public List<LineaPedido> Lineas { get; set; } = new();
 }
@@ -39,5 +41,6 @@ public enum EstadoPedido
     Confirmado,
     Enviado,
     Entregado,
-    Devuelto
+    Devuelto,
+    Cancelado
 }

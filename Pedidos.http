@@ -51,3 +51,15 @@ POST {{api}}/6/devolver
 Content-Type: application/json
 
 { "motivo": "Ya no lo necesito" }
+
+### Cancelar el pedido 1, pendiente
+POST {{api}}/1/cancelar
+Content-Type: application/json
+
+{ "motivo": "El cliente ha pedido otro modelo" }
+
+### Cancelar el pedido 3, que ya ha salido (409)
+POST {{api}}/3/cancelar
+Content-Type: application/json
+
+{ "motivo": "Ya no lo necesito" }

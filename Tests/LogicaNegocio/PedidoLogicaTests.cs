@@ -191,4 +191,52 @@ public class PedidoLogicaTests
 
         await Assert.ThrowsAsync<ReglaNegocioException>(() => CrearLogica(contexto).CrearAsync(pedido));
     }
+
+    [Fact]
+    public async Task CancelarAsync_PedidoPendiente_LoCancelaSinFactura()
+    {
+        await using var contexto = CrearContexto();
+        var pedido = await CrearPedidoAsync(contexto, EstadoPedido.Pendiente);
+
+        var resultado = await CrearLogica(contexto).CancelarAsync(pedido.Id, "El cliente ha pedido otro modelo");
+
+        Assert.Equal(EstadoPedido.Cancelado, resultado!.Estado);
+        Assert.Equal(Ahora, resultado.FechaCancelacion);
+        Assert.Equal("El cliente ha pedido otro modelo", resultado.MotivoCancelacion);
+        Assert.Empty(await contexto.Facturas.ToListAsync());
+    }
+
+    [Fact]
+    public async Task CancelarAsync_PedidoConfirmado_LoCancelaYEmiteLaRectificativa()
+    {
+        await using var contexto = CrearContexto();
+        var pedido = await CrearPedidoAsync(contexto, EstadoPedido.Confirmado);
+
+        var resultado = await CrearLogica(contexto).CancelarAsync(pedido.Id, "Pago rechazado");
+
+        Assert.Equal(EstadoPedido.Cancelado, resultado!.Estado);
+        var rectificativa = Assert.Single(await contexto.Facturas.ToListAsync());
+        Assert.Equal("R-0001", rectificativa.Numero);
+        Assert.Equal(-121m, rectificativa.Importe);
+    }
+
+    [Fact]
+    public async Task CancelarAsync_PedidoEnviado_LanzaReglaNegocio()
+    {
+        await using var contexto = CrearContexto();
+        var pedido = await CrearPedidoAsync(contexto, EstadoPedido.Enviado);
+
+        await Assert.ThrowsAsync<ReglaNegocioException>(
+            () => CrearLogica(contexto).CancelarAsync(pedido.Id, "Ya no lo necesito"));
+    }
+
+    [Fact]
+    public async Task CancelarAsync_PedidoInexistente_DevuelveNull()
+    {
+        await using var contexto = CrearContexto();
+
+        var resultado = await CrearLogica(contexto).CancelarAsync(999, "Ya no lo necesito");
+
+        Assert.Null(resultado);
+    }
 }

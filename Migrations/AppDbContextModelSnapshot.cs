@@ -155,6 +155,9 @@ namespace Pedidos.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("FechaCancelacion")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime?>("FechaConfirmacion")
                         .HasColumnType("TEXT");
 
@@ -168,6 +171,10 @@ namespace Pedidos.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("FechaEnvio")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MotivoCancelacion")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("MotivoDevolucion")

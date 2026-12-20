@@ -34,6 +34,14 @@ public class DevolverPedidoDto
     public string Motivo { get; set; } = string.Empty;
 }
 
+// DTO de entrada para cancelar un pedido
+public class CancelarPedidoDto
+{
+    [Required(ErrorMessage = "El motivo de la cancelación es obligatorio")]
+    [MaxLength(500, ErrorMessage = "El motivo no puede superar 500 caracteres")]
+    public string Motivo { get; set; } = string.Empty;
+}
+
 // DTO de salida de una línea
 public class LineaPedidoDto
 {
@@ -58,6 +66,8 @@ public class PedidoDto
     public DateTime? FechaEntrega { get; set; }
     public DateTime? FechaDevolucion { get; set; }
     public string? MotivoDevolucion { get; set; }
+    public DateTime? FechaCancelacion { get; set; }
+    public string? MotivoCancelacion { get; set; }
     public List<LineaPedidoDto> Lineas { get; set; } = new();
 }
 

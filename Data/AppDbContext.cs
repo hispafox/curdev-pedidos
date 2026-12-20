@@ -47,6 +47,7 @@ public class AppDbContext : DbContext
             entity.Property(e => e.Estado).HasConversion<string>().HasMaxLength(20);
             entity.Property(e => e.CodigoDescuento).HasMaxLength(30);
             entity.Property(e => e.MotivoDevolucion).HasMaxLength(500);
+            entity.Property(e => e.MotivoCancelacion).HasMaxLength(500);
 
             entity.HasOne(e => e.Cliente)
                   .WithMany()
