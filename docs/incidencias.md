@@ -23,6 +23,8 @@ También se reproduce con la petición «Confirmar el pedido 4» de `Pedidos.htt
 1. Abre el pedido 8 (dos alfombrillas de 25 €) y pulsa *Confirmar*.
 2. El total sale 66,49 €. Sin envío serían 60,50 €: 50 € más el 21 % de impuesto.
 
+**Resuelta.** El cálculo cobraba el envío con 50 € o menos, y RN-14 dice «a partir de 50 €». La prueba `CalcularTotal_CincuentaEurosJustos_NoCobraEnvio` lo fija.
+
 ## INC-3 · Los mensajes de error se ven en JSON
 
 **Qué pasa.** Cuando una operación no se puede hacer, la pantalla enseña un bloque de JSON en vez de una frase que se entienda.

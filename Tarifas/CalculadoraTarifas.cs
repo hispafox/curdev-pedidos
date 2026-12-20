@@ -44,7 +44,7 @@ public static class CalculadoraTarifas
     // RN-14: los 50 € se cuentan después de los descuentos
     private static decimal GastosEnvio(decimal subtotal, Zona zona)
     {
-        var porDebajoDelUmbral = subtotal <= UmbralEnvioGratis;
+        var porDebajoDelUmbral = subtotal < UmbralEnvioGratis;
         return zona switch
         {
             Zona.Peninsula => porDebajoDelUmbral ? 4.95m : 0m,

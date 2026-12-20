@@ -90,12 +90,20 @@ public class CalculadoraTarifasTests
         Assert.Equal(65.88m, CalculadoraTarifas.CalcularTotal(pedido, 10)); // RN-14: los 50 € se cuentan después de los descuentos
     }
 
-    // Comportamiento actual, que no cumple RN-14 (incidencia INC-2): con 50 € justos cobra el envío
+    // INC-2: el envío es gratis «a partir de» 50 €, así que con 50 € justos ya no se cobra
     [Fact]
-    public void CalcularTotal_CincuentaEurosJustos_CobraEnvio()
+    public void CalcularTotal_CincuentaEurosJustos_NoCobraEnvio()
     {
         var pedido = NuevoPedido(TipoCliente.Particular, Zona.Peninsula, (25m, 2));
 
-        Assert.Equal(66.49m, CalculadoraTarifas.CalcularTotal(pedido, 0));
+        Assert.Equal(60.50m, CalculadoraTarifas.CalcularTotal(pedido, 0)); // RN-14
+    }
+
+    [Fact]
+    public void CalcularTotal_CanariasConCincuentaEurosJustos_CobraEnvioReducido()
+    {
+        var pedido = NuevoPedido(TipoCliente.Particular, Zona.Canarias, (25m, 2));
+
+        Assert.Equal(60.94m, CalculadoraTarifas.CalcularTotal(pedido, 0)); // RN-14: 50 + 6,95, con el 7 %
     }
 }
