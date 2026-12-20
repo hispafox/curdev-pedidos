@@ -14,7 +14,7 @@
 
 ## Punto de partida
 
-Desde aquí todos trabajáis sobre el mismo código, para que el cálculo heredado y las incidencias se comporten igual en todas las carpetas. En tu carpeta, sin nada pendiente:
+Desde aquí trabajas sobre el mismo código que el resto de la clase, para que el cálculo heredado y las incidencias se comporten igual en todas las carpetas. En tu carpeta, sin nada pendiente:
 
 ```powershell
 git fetch https://github.com/hispafox/curdev-pedidos.git paso-6-pantallas
