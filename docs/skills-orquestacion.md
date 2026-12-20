@@ -19,6 +19,7 @@ Una skill no decide cuándo actuar: describe **cómo** se hace algo. Quien lee l
 | `servicio` | `Services/` | El mapeo entre DTO y entidad, y la delegación en la lógica |
 | `controlador` | `Controllers/` | La capa HTTP: recibe la petición, llama al servicio y devuelve la respuesta |
 | `pruebas` | `Tests/` | Las pruebas de la lógica y de integración de cada cambio |
+| `frontend-react` | `frontend/` | La pantalla: tipos espejo de los DTO, una función de servicio por endpoint y las acciones de la ficha del pedido |
 | `nueva-feature` | _las que toque_ | **Detecta el alcance** de una petición en lenguaje natural y encadena las skills de las capas afectadas, del análisis al commit. No implementa nada por su cuenta: coordina a las demás |
 | `commit-message` | — | El mensaje de commit, con las convenciones del proyecto |
 
@@ -210,6 +211,7 @@ Para una funcionalidad nueva, `nueva-feature` decide sola qué capas toca. Las s
 | Una regla no se cumple o falta | `validaciones` y `pruebas` |
 | Un endpoint nuevo sobre algo que ya existe | `nueva-feature` |
 | El código heredado se va a tocar | `pruebas`, primero las de caracterización |
+| Algo nuevo de la API tiene que verse en la pantalla | `frontend-react` |
 | Vas a hacer commit | `commit-message` |
 
 ---
