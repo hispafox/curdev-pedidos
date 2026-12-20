@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="Pedidos.csproj" />
-  <Project Path="Tests/Pedidos.Tests.csproj" />
-</Solution>
