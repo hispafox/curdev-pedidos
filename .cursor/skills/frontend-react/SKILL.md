@@ -86,10 +86,11 @@ La API responde los errores de reglas de negocio con un 409 y un `ProblemDetails
 
 ```bash
 cd frontend
+npm test
 npm run build
 ```
 
-Compila y comprueba los tipos. `npm run dev` lo arranca una persona: no lo lances.
+`npm test` pasa las pruebas de `src/**/*.test.ts` con el ejecutor de pruebas de Node, y `npm run build` compila y comprueba los tipos. Una función con lógica propia, como `mensajeDeError`, lleva su prueba. `npm run dev` lo arranca una persona: no lo lances.
 
 ## El proxy de Vite
 

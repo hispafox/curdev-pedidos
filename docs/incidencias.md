@@ -36,3 +36,5 @@ También se reproduce con la petición «Confirmar el pedido 4» de `Pedidos.htt
 1. Abre el pedido 6, que se entregó hace 45 días.
 2. Escribe un motivo y pulsa *Devolver*.
 3. La API responde con un 409, y debajo de los botones aparece el JSON de la respuesta entero. El motivo que interesa al usuario está dentro, en el campo `detail`: «El plazo de devolución es de 30 días desde la entrega.»
+
+**Resuelta.** `fetchApi` lanzaba el cuerpo de la respuesta entero como mensaje. Ahora `mensajeDeError` saca el `detail` del `ProblemDetails`, o el primer error de validación en un 400. Las pruebas están en `frontend/src/services/api.test.ts`.

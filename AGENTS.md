@@ -15,7 +15,7 @@ La API de pedidos de una tienda de material informático y la pantalla con la qu
 
 - Compilar: `dotnet build`.
 - Pruebas: `dotnet test`. Se lanzan antes de dar un cambio por terminado.
-- Frontend: `npm run build` dentro de `frontend/` comprueba los tipos y compila.
+- Frontend: `npm run build` dentro de `frontend/` comprueba los tipos y compila, y `npm test` pasa sus pruebas.
 - Las pruebas de la lógica van en `Tests/LogicaNegocio/` y las de integración contra la API, en `Tests/Integracion/`.
 - Cambios en el modelo: `dotnet ef migrations add <Nombre>`. La API aplica las migraciones al arrancar.
 - La API y el frontend los arranca una persona. `dotnet run` y `npm run dev` no terminan, así que un cambio se comprueba con las pruebas.
