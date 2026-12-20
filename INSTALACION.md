@@ -9,7 +9,7 @@ Todos los laboratorios se hacen en Grok Build, con el proyecto abierto en tu ord
 | Grok Build, la aplicación de escritorio | Trabajar con el agente. La página de descarga todavía la llama Cursor | Sesión 1, laboratorio 1 | https://cursor.com/downloads |
 | La cuenta del equipo en Grok Build | Entrar en la aplicación. La da tu empresa | Sesión 1, laboratorio 1 | |
 | Git | Guardar cada versión y descargar el proyecto | Sesión 1, laboratorio 1 | https://git-scm.com |
-| SDK de .NET 10 | La API | Sesión 2, laboratorio 4 | https://dotnet.microsoft.com/download/dotnet/10.0 |
+| SDK de .NET 10 | La API | Sesión 2, laboratorio 3 | https://dotnet.microsoft.com/download/dotnet/10.0 |
 | Node.js, versión LTS | La pantalla | Sesión 4, laboratorio 7 | https://nodejs.org |
 | Una cuenta de GitHub | Publicar tu copia y abrir pull requests. Vale la gratuita | Sesión 6, laboratorio 11 | https://github.com |
 | Bugbot y Cloud Agents en esa cuenta | Revisar el pull request y lanzar un agente en la nube. Los activa quien administra la cuenta del equipo | Sesión 6, laboratorio 11 | |
@@ -93,7 +93,7 @@ git switch paso-3-skills
 | `paso-5-orquestador` | El laboratorio 6 |
 | `paso-6-pantallas` | El laboratorio 7 |
 | `paso-7-tarifas` | Los laboratorios 8 y 9 |
-| `paso-8-final` | Los laboratorios 10 y 11: la aplicación terminada |
+| `paso-8-final` | Los laboratorios 10, 11 y 12: la aplicación terminada |
 
 Para traer los últimos cambios de la rama en la que estás:
 
