@@ -1,0 +1,16 @@
+---
+description: Lo que tiene que cumplir un cambio para darlo por terminado
+alwaysApply: true
+---
+# Definición de terminado
+
+Un cambio está terminado cuando cumple todo esto:
+
+- `dotnet build` compila sin errores y sin avisos nuevos.
+- `dotnet test` pasa entero.
+- Cada comportamiento nuevo o corregido tiene su prueba. La lógica se prueba en `Tests/LogicaNegocio/`, con la base de datos en memoria y `RelojFijo` para la hora. Un endpoint se prueba en `Tests/Integracion/`, con una prueba por cada respuesta posible: la correcta, la entrada no válida, el recurso que no existe y la regla incumplida.
+- Una corrección empieza por una prueba que reproduce el error y falla. Después se arregla el código.
+- Si se ha tocado `frontend/`, `npm run build` compila.
+- Si ha cambiado el modelo, hay una migración nueva.
+
+Al acabar, el resumen dice qué archivos se han tocado, qué pruebas se han añadido y cualquier decisión que se salga de las reglas del proyecto.

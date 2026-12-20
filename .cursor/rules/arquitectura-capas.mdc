@@ -1,0 +1,21 @@
+---
+description: Qué hace cada capa de la API y en qué orden se llaman
+alwaysApply: true
+---
+# Arquitectura por capas
+
+Una petición recorre las capas siempre en el mismo orden:
+
+```
+Controller → [DTO] → Service → [entidad] → LogicaNegocio → AppDbContext
+```
+
+- **Controllers/**: reciben el DTO, llaman al servicio y traducen el resultado a HTTP: `null` es un 404 y el resto, un 200 o un 201. No llevan lógica, para que las reglas se prueben sin levantar la API.
+- **Dtos/**: los contratos de entrada y de salida. La validación de formato va aquí, con DataAnnotations. Una entidad nunca sale por la API, porque arrastraría sus relaciones y cada cambio del modelo rompería la pantalla.
+- **Services/**: convierten entre DTO y entidad y delegan en la lógica. No deciden nada.
+- **LogicaNegocio/**: las reglas del pedido y el acceso a datos con `AppDbContext`. Cuando una regla no se cumple, lanzan `ReglaNegocioException`.
+- **Data/**: el contexto de Entity Framework y los datos de ejemplo.
+
+Una operación nueva sobre un pedido sigue el patrón de la devolución: `DevolverAsync` en `PedidoLogica`, su método en `PedidoService` y `POST api/pedidos/{id}/devolver` en `PedidosController`, con sus pruebas unitarias y de integración.
+
+No se añaden capas ni patrones como el repositorio genérico, el mediador o CQRS. La lógica ya trabaja con el contexto de Entity Framework, y una capa más solo duplicaría código.
