@@ -42,7 +42,7 @@ public static class DatosEjemplo
         p3.Estado = EstadoPedido.Enviado;
         p3.FechaEnvio = ahora.AddDays(-4);
 
-        // Incidencia INC-1: el código de descuento se guardó tal como lo escribió el cliente
+        // El código de descuento, tal como lo escribió el cliente
         var p4 = NuevoPedido(4, ana, ahora.AddHours(-2), NuevaLinea(monitor, 1));
         p4.CodigoDescuento = "verano10";
 
@@ -61,7 +61,7 @@ public static class DatosEjemplo
         p7.FechaDevolucion = ahora.AddDays(-20);
         p7.MotivoDevolucion = "Llegó con la caja dañada.";
 
-        // Incidencia INC-2: 50 euros justos antes de gastos de envío
+        // 50 euros justos antes de gastos de envío
         var p8 = NuevoPedido(8, ana, ahora.AddHours(-1), NuevaLinea(alfombrilla, 2));
 
         contexto.Pedidos.AddRange(p1, p2, p3, p4, p5, p6, p7, p8);

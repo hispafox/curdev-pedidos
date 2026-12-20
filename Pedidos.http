@@ -28,10 +28,10 @@ Content-Type: application/json
 ### Confirmar el pedido 1
 POST {{api}}/1/confirmar
 
-### INC-1: confirmar el pedido 4, que lleva el código "verano10"
+### Confirmar el pedido 4, que lleva el código "verano10"
 POST {{api}}/4/confirmar
 
-### INC-2: confirmar el pedido 8, de 50 euros justos
+### Confirmar el pedido 8, de 50 euros justos
 POST {{api}}/8/confirmar
 
 ### Enviar el pedido 2
