@@ -28,6 +28,14 @@ El frontend queda en `http://localhost:5173` y pasa las llamadas a `/api` a la A
 
 Para empezar con los datos de ejemplo limpios, para la API, borra `pedidos.db` y vuelve a arrancarla.
 
+## Para trabajar con la API
+
+| Dirección o carpeta | Para qué |
+|---|---|
+| `https://localhost:5001/scalar` | Ver todas las peticiones de la API y probarlas desde el navegador. Solo en desarrollo |
+| `https://localhost:5001/health` | Saber si la API llega a la base de datos: contesta «Healthy» |
+| `logs/` | El registro de cada día: cada petición, con su respuesta y lo que ha tardado. Se guardan siete días. Qué se apunta se cambia en «Serilog», en `appsettings.json` |
+
 ## Pruebas
 
 ```powershell

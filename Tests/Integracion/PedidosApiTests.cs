@@ -9,6 +9,7 @@ using Pedidos.Models;
 namespace Pedidos.Tests.Integracion;
 
 // Usa los datos de ejemplo: el 1 y el 8 están pendientes, y el 5 se entregó hace cinco días
+[Collection(nameof(ApiSinParalelo))]
 public class PedidosApiTests : IClassFixture<FabricaApi>
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
