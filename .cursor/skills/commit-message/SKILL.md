@@ -90,7 +90,7 @@ Añade footers al final (separados del cuerpo por línea en blanco) para:
 ```
 Closes: #42
 Refs: #38, #41
-Reviewed-by: Pedro
+Reviewed-by: <quien revisa>
 ```
 
 `Closes:` cierra automáticamente el issue en GitHub al hacer merge.
